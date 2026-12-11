@@ -10,38 +10,38 @@ use Doctrine\ORM\Mapping as ORM;
 class Professor extends User
 {
     /**
-     * @var Collection<int, Level>
+     * @var Collection<int, ProfessorLevel>
      */
-    #[ORM\ManyToMany(targetEntity: Level::class, inversedBy: 'professors')]
-    private Collection $levels;
+    #[ORM\OneToMany(targetEntity: ProfessorLevel::class, mappedBy: 'professor', orphanRemoval: true, cascade: ['persist'])]
+    private Collection $professorLevels;
 
     public function __construct()
     {
-        $this->levels = new ArrayCollection();
+        $this->professorLevels = new ArrayCollection();
     }
 
     /**
-     * @return Collection<int, Level>
+     * @return Collection<int, ProfessorLevel>
      */
-    public function getLevels(): Collection
+    public function getProfessorLevels(): Collection
     {
-        return $this->levels;
+        return $this->professorLevels;
     }
 
-    public function addLevel(Level $level): static
+    public function addProfessorLevel(ProfessorLevel $professorLevel): static
     {
-        if (!$this->levels->contains($level)) {
-            $this->levels->add($level);
-            $level->addProfessor($this);
+        if (!$this->professorLevels->contains($professorLevel)) {
+            $this->professorLevels->add($professorLevel);
+            $professorLevel->setProfessor($this);
         }
 
         return $this;
     }
 
-    public function removeLevel(Level $level): static
+    public function removeProfessorLevel(ProfessorLevel $professorLevel): static
     {
-        if ($this->levels->removeElement($level)) {
-            $level->removeProfessor($this);
+        if ($this->professorLevels->removeElement($professorLevel) && $professorLevel->getProfessor() === $this) {
+            $professorLevel->setProfessor(null);
         }
 
         return $this;

@@ -27,10 +27,10 @@ class Level
     private Collection $students;
 
     /**
-     * @var Collection<int, Professor>
+     * @var Collection<int, ProfessorLevel>
      */
-    #[ORM\ManyToMany(targetEntity: Professor::class, mappedBy: 'levels')]
-    private Collection $professors;
+    #[ORM\OneToMany(targetEntity: ProfessorLevel::class, mappedBy: 'level', orphanRemoval: true, cascade: ['persist'])]
+    private Collection $professorLevels;
 
     /**
      * @var Collection<int, InternshipDate>
@@ -41,7 +41,7 @@ class Level
     public function __construct()
     {
         $this->students = new ArrayCollection();
-        $this->professors = new ArrayCollection();
+        $this->professorLevels = new ArrayCollection();
         $this->internshipDates = new ArrayCollection();
     }
 
@@ -102,27 +102,27 @@ class Level
     }
 
     /**
-     * @return Collection<int, Professor>
+     * @return Collection<int, ProfessorLevel>
      */
-    public function getProfessors(): Collection
+    public function getProfessorLevels(): Collection
     {
-        return $this->professors;
+        return $this->professorLevels;
     }
 
-    public function addProfessor(Professor $professor): static
+    public function addProfessorLevel(ProfessorLevel $professorLevel): static
     {
-        if (!$this->professors->contains($professor)) {
-            $this->professors->add($professor);
-            $professor->addLevel($this);
+        if (!$this->professorLevels->contains($professorLevel)) {
+            $this->professorLevels->add($professorLevel);
+            $professorLevel->setLevel($this);
         }
 
         return $this;
     }
 
-    public function removeProfessor(Professor $professor): static
+    public function removeProfessorLevel(ProfessorLevel $professorLevel): static
     {
-        if ($this->professors->removeElement($professor)) {
-            $professor->removeLevel($this);
+        if ($this->professorLevels->removeElement($professorLevel) && $professorLevel->getLevel() === $this) {
+            $professorLevel->setLevel(null);
         }
 
         return $this;

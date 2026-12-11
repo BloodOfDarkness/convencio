@@ -7,9 +7,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-#[ORM\InheritanceType('JOINED')]
-#[ORM\DiscriminatorColumn(name: 'discr')]
-#[ORM\DiscriminatorMap(['student' => Student::class, 'professor' => Professor::class])]
 class Student extends User
 {
     #[ORM\Column(length: 255, nullable: true)]
