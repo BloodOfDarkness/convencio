@@ -32,7 +32,7 @@ class Contract
     #[ORM\Column]
     private ?bool $bonus = null;
 
-    #[ORM\Column(nullable: true)]
+    #[ORM\Column(type: 'json', nullable: true)]
     private ?array $workHours = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
