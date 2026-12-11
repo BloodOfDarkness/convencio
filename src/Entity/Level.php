@@ -32,17 +32,13 @@ class Level
     #[ORM\OneToMany(targetEntity: ProfessorLevel::class, mappedBy: 'level', orphanRemoval: true, cascade: ['persist'])]
     private Collection $professorLevels;
 
-    /**
-     * @var Collection<int, InternshipDate>
-     */
-    #[ORM\OneToMany(targetEntity: InternshipDate::class, mappedBy: 'level')]
-    private Collection $internshipDates;
+    #[ORM\ManyToOne(inversedBy: 'levels')]
+    private ?InternshipSession $internshipSession = null;
 
     public function __construct()
     {
         $this->students = new ArrayCollection();
         $this->professorLevels = new ArrayCollection();
-        $this->internshipDates = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -128,29 +124,14 @@ class Level
         return $this;
     }
 
-    /**
-     * @return Collection<int, InternshipDate>
-     */
-    public function getInternshipDates(): Collection
+    public function getInternshipSession(): ?InternshipSession
     {
-        return $this->internshipDates;
+        return $this->internshipSession;
     }
 
-    public function addInternshipDate(InternshipDate $internshipDate): static
+    public function setInternshipSession(?InternshipSession $internshipSession): static
     {
-        if (!$this->internshipDates->contains($internshipDate)) {
-            $this->internshipDates->add($internshipDate);
-            $internshipDate->setLevel($this);
-        }
-
-        return $this;
-    }
-
-    public function removeInternshipDate(InternshipDate $internshipDate): static
-    {
-        if ($this->internshipDates->removeElement($internshipDate) && $internshipDate->getLevel() === $this) {
-            $internshipDate->setLevel(null);
-        }
+        $this->internshipSession = $internshipSession;
 
         return $this;
     }

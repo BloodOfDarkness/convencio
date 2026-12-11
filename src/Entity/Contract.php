@@ -74,6 +74,9 @@ class Contract
     #[ORM\JoinColumn(nullable: false)]
     private ?Organisation $organisation = null;
 
+    #[ORM\ManyToOne(inversedBy: 'contracts')]
+    private ?InternshipSession $internshipSession = null;
+
     /**
      * @var Collection<int, ContractDate>
      */
@@ -316,6 +319,18 @@ class Contract
     public function setOrganisation(?Organisation $organisation): static
     {
         $this->organisation = $organisation;
+
+        return $this;
+    }
+
+    public function getInternshipSession(): ?InternshipSession
+    {
+        return $this->internshipSession;
+    }
+
+    public function setInternshipSession(?InternshipSession $internshipSession): static
+    {
+        $this->internshipSession = $internshipSession;
 
         return $this;
     }

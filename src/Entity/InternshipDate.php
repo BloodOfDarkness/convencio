@@ -19,7 +19,7 @@ class InternshipDate
     private ?\DateTimeImmutable $endDate = null;
 
     #[ORM\ManyToOne(inversedBy: 'internshipDates')]
-    private ?Level $level = null;
+    private ?InternshipSession $internshipSession = null;
 
     public function getId(): ?int
     {
@@ -50,14 +50,14 @@ class InternshipDate
         return $this;
     }
 
-    public function getLevel(): ?Level
+    public function getInternshipSession(): ?InternshipSession
     {
-        return $this->level;
+        return $this->internshipSession;
     }
 
-    public function setLevel(?Level $level): static
+    public function setInternshipSession(?InternshipSession $internshipSession): static
     {
-        $this->level = $level;
+        $this->internshipSession = $internshipSession;
 
         return $this;
     }
